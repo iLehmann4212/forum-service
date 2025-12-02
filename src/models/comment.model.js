@@ -18,7 +18,14 @@ const commentSchema = new Schema({
         default: 0
     }
 }, {
-    _id: false
+    _id: false,
+    toJSON: {
+        transform: (doc, ret) => {
+            ret.id = ret._id;
+            delete ret._id;
+            ret.dateCreated= ret.dateCreated.toISOString();
+        }
+    }
 })
 
 export default commentSchema;
